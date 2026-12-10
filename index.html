@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>Fornaria do Lago | Pizzas & Sabores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101010;--panel:#191919;--panel2:#222;--text:#f8f5ef;--muted:#aaa49b;--red:#c83b2d;--red2:#ed5745;--gold:#d7ad65;--line:#ffffff16}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+button,a{font:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+.container{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#101010eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.3px}
+.brand-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:22px}
+.brand span small{display:block;color:var(--gold);font-size:9px;letter-spacing:3px;margin-top:2px}
+.navlinks{display:flex;gap:27px;color:#d5d0c8;font-size:14px}
+.navlinks a:hover{color:var(--gold)}
+.cart-top{background:var(--red);color:white;border:0;border-radius:999px;padding:11px 17px;font-weight:700;display:flex;align-items:center;gap:8px}
+.hero{min-height:590px;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:35px;padding:62px 0 70px;position:relative}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+h1,h2,h3{font-family:'Playfair Display',serif}
+.hero h1{font-size:clamp(44px,6vw,76px);line-height:1.02;margin:18px 0}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#c4beb5;line-height:1.8;max-width:490px;font-size:16px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{border:0;border-radius:7px;padding:14px 22px;font-weight:800;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.btn-primary{background:var(--red);color:white;box-shadow:0 8px 28px #c83b2d38}
+.btn-primary:hover{background:var(--red2);transform:translateY(-3px)}
+.btn-outline{border:1px solid #ffffff42;color:white;background:transparent}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-image{height:440px;position:relative}
+.hero-image img{width:100%;height:100%;object-fit:cover;border-radius:14px;filter:brightness(.83);box-shadow:0 25px 70px #0009}
+.hero-stamp{position:absolute;bottom:22px;left:-25px;background:var(--gold);color:#17120b;padding:17px 20px;border-radius:9px;font-weight:800;transform:rotate(-4deg);box-shadow:0 10px 30px #0008}
+.hero-stamp small{display:block;font-size:10px;letter-spacing:2px}
+section{padding:75px 0}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head h2{font-size:clamp(32px,4vw,45px);margin:10px 0}
+.section-head p{color:var(--muted)}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 30px}
+.filter{background:transparent;color:#d5d0c8;border:1px solid #ffffff2b;border-radius:99px;padding:10px 18px}
+.filter.active,.filter:hover{background:var(--gold);color:#17120b;border-color:var(--gold);font-weight:800}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+.food-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.3s;animation:rise .55s both}
+.food-card:hover{transform:translateY(-6px);border-color:#d7ad6570;box-shadow:0 15px 35px #0005}
+.food-img{height:180px;position:relative;overflow:hidden;background:#29231d}
+.food-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.food-card:hover .food-img img{transform:scale(1.06)}
+.food-tag{position:absolute;top:12px;left:12px;background:#101010d9;color:var(--gold);font-size:10px;letter-spacing:1px;padding:7px 10px;border-radius:99px}
+.food-info{padding:17px}
+.food-info h3{font-size:21px;margin-bottom:7px}
+.food-info p{font-size:12px;line-height:1.55;color:var(--muted);min-height:38px}
+.food-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:10px}
+.price{font-size:20px;font-weight:800;color:var(--gold)}
+.add-btn{background:var(--red);border:0;color:#fff;border-radius:7px;padding:10px 13px;font-size:12px;font-weight:800}
+.add-btn:hover{background:var(--red2)}
+.notice{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+.about{background:linear-gradient(110deg,#1a1713,#171717);border-block:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:45px}
+.about-photo{height:350px;border-radius:13px;overflow:hidden}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.about h2{font-size:42px;margin:12px 0 17px}
+.about p{color:#c1bbb2;line-height:1.8}
+.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.quote{background:var(--panel);padding:23px;border:1px solid var(--line);border-radius:12px}
+.stars{color:var(--gold);letter-spacing:3px;margin-bottom:12px}
+.quote p{color:#d4cec5;line-height:1.7;font-size:14px}
+.quote strong{display:block;margin-top:17px;font-size:13px}
+.quote small{color:var(--muted)}
+.contact{background:#171717;border-top:1px solid var(--line)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.contact h2{font-size:39px;margin:10px 0 17px}
+.contact p{color:#c1bbb2;line-height:1.8}
+.contact-box{background:var(--panel);padding:25px;border:1px solid var(--line);border-radius:12px}
+.contact-row{display:flex;gap:13px;margin:14px 0;color:#e6e0d7;line-height:1.6}
+.contact-row b{color:var(--gold);min-width:24px}
+footer{padding:25px 0;color:#89837b;font-size:12px;text-align:center;border-top:1px solid var(--line)}
+/* Carrinho */
+.cart-drawer{position:fixed;z-index:50;right:0;top:0;height:100dvh;width:min(430px,100%);background:#171717;box-shadow:-20px 0 60px #0009;transform:translateX(110%);transition:transform .35s ease;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.cart-drawer.open{transform:translateX(0)}
+.cart-head{padding:22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.cart-head h2{font-size:27px}
+.close-cart{background:#ffffff12;border:0;color:white;border-radius:50%;width:37px;height:37px;font-size:22px}
+.cart-items{padding:15px 20px;overflow:auto;flex:1}
+.empty{text-align:center;color:var(--muted);padding:55px 10px}
+.cart-item{display:grid;grid-template-columns:1fr auto;gap:10px;padding:15px 0;border-bottom:1px solid var(--line)}
+.cart-item h4{font-size:14px}
+.cart-item small{color:var(--gold)}
+.qty{display:flex;align-items:center;gap:9px;margin-top:9px}
+.qty button{width:25px;height:25px;border:1px solid #ffffff38;background:transparent;color:white;border-radius:5px}
+.remove{background:none;border:0;color:#f17d70;font-size:11px;margin-left:7px}
+.cart-foot{padding:20px;border-top:1px solid var(--line)}
+.total-line{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-bottom:15px}
+.total-line strong{color:var(--gold)}
+.checkout{width:100%}
+.overlay{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.overlay.show{opacity:1;pointer-events:auto}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);opacity:0;background:#e8d5ae;color:#17120b;padding:12px 18px;border-radius:8px;font-size:13px;font-weight:800;z-index:70;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:25;background:#188c50;color:white;border-radius:50px;padding:14px 18px;font-weight:800;box-shadow:0 8px 25px #0008}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:48px}.hero-image{height:330px}.hero-stamp{left:10px}.menu-grid{grid-template-columns:repeat(2,1fr)}.about-grid,.contact-grid{grid-template-columns:1fr}.quote-grid{grid-template-columns:1fr}.navlinks{display:none}}
+@media(max-width:520px){.nav{height:66px}.brand{font-size:13px}.brand-mark{width:36px;height:36px}.cart-top{padding:10px 12px;font-size:12px}.hero{min-height:0;padding:48px 0}.hero-image{height:260px}.hero h1{font-size:47px}.menu-grid{grid-template-columns:1fr 1fr;gap:10px}.food-img{height:125px}.food-info{padding:12px}.food-info h3{font-size:16px}.food-info p{font-size:11px;min-height:50px}.price{font-size:16px}.add-btn{padding:9px;font-size:11px}.about-photo{height:240px}section{padding:55px 0}.section-head{margin-bottom:25px}.whatsapp-float{right:12px;bottom:12px;font-size:12px;padding:12px 14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="container nav">
+  <a class="brand" href="#inicio"><span class="brand-mark">✦</span><span>FORNARIA DO LAGO<small>PIZZAS & SABORES</small></span></a>
+  <nav class="navlinks"><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#sobre">Nossa história</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a></nav>
+  <button class="cart-top" onclick="openCart()">🛒 Meu pedido <span id="cartCount">0</span></button>
+ </div>
+</header>
+
+<main>
+<section class="container hero" id="inicio">
+ <div>
+  <div class="eyebrow">Sabor que conquista</div>
+  <h1>Uma boa pizza<br>muda <em>tudo.</em></h1>
+  <p>Receitas caprichadas, ingredientes deliciosos e aquele sabor especial para compartilhar bons momentos. Escolha seus sabores e peça pelo WhatsApp!</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="#cardapio">Explorar cardápio <span>→</span></a><button class="btn btn-outline" onclick="openCart()">Ver meu carrinho 🛒</button></div>
+ </div>
+ <div class="hero-image">
+  <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1200&q=85" alt="Pizza artesanal recém-assada">
+  <div class="hero-stamp">FEITA COM CARINHO<small>CADA PEDACINHO CONTA</small></div>
+ </div>
+</section>
+
+<section id="cardapio">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow">Escolha seu favorito</div><h2>Nosso cardápio</h2><p>Adicione os sabores ao carrinho e monte seu pedido.</p></div>
+  <div class="filters">
+   <button class="filter active" data-filter="all">Todas</button>
+   <button class="filter" data-filter="salgada">Pizzas salgadas</button>
+   <button class="filter" data-filter="doce">Pizzas doces</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+  <p class="notice">Os valores exibidos correspondem ao cardápio enviado. Confirme disponibilidade e valores com a equipe pelo WhatsApp.</p>
+ </div>
+</section>
+
+<section class="about" id="sobre">
+ <div class="container about-grid">
+  <div class="about-photo"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85" alt="Pizza com queijo e ingredientes frescos"></div>
+  <div><div class="eyebrow">Feito para compartilhar</div><h2>Tradição e sabor pertinho de você.</h2><p>Na Fornaria do Lago, cada pedido é uma oportunidade de transformar uma refeição em um momento especial. Nosso compromisso é receber cada cliente com atenção, carinho e produtos preparados com capricho.</p></div>
+ </div>
+</section>
+
+<section id="avaliacoes">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow">Quem prova, recomenda</div><h2>O que dizem nossos clientes</h2><p>Algumas avaliações compartilhadas por quem já conhece a Fornaria.</p></div>
+  <div class="quote-grid">
+   <article class="quote"><div class="stars">★★★★★</div><p>“Atendimento maravilhoso, com simpatia, atenção e carinho. A pizza é maravilhosa e os produtos são sempre fresquinhos e de qualidade.”</p><strong>Daniela T. A. S.</strong><small>Avaliação do Google</small></article>
+   <article class="quote"><div class="stars">★★★★★</div><p>“Pedimos uma pizza de frango com catupiry e bauru. Estava simplesmente maravilhosa, uma delícia! Superou as expectativas.”</p><strong>Camila P.</strong><small>Avaliação do Google</small></article>
+   <article class="quote"><div class="stars">★★★★★</div><p>“Amo os lanches dessa padaria, são gostosos e caprichados. O pão francês é o melhor da região.”</p><strong>Letícia B.</strong><small>Avaliação do Google</small></article>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contato">
+ <div class="container contact-grid">
+  <div><div class="eyebrow">Estamos pertinho</div><h2>Faça seu pedido!</h2><p>Escolha seus sabores no cardápio, coloque no carrinho e envie tudo diretamente para nosso WhatsApp.</p><br><a class="btn btn-primary" href="https://wa.me/5511995184480" target="_blank" rel="noopener">Conversar no WhatsApp ↗</a></div>
+  <div class="contact-box">
+   <div class="contact-row"><b>⌖</b><span>R. Lago da Mangueira, 324 – Jardim do Lago<br>São Bernardo do Campo – SP, 09840-620</span></div>
+   <div class="contact-row"><b>☎</b><span>(11) 99518-4480</span></div>
+   <div class="contact-row"><b>✉</b><span>Pedidos e informações pelo WhatsApp</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="container">© 2026 Fornaria do Lago · Feito com carinho e muito sabor.</div></footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Carrinho de compras">
+ <div class="cart-head"><h2>Seu pedido 🛒</h2><button class="close-cart" onclick="closeCart()" aria-label="Fechar">×</button></div>
+ <div class="cart-items" id="cartItems"><div class="empty">Seu carrinho ainda está vazio.<br>Que tal escolher uma pizza?</div></div>
+ <div class="cart-foot"><div class="total-line"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div><button class="btn btn-primary checkout" onclick="checkout()">Finalizar pelo WhatsApp ↗</button></div>
+</aside>
+<div class="toast" id="toast">Adicionado ao carrinho!</div>
+<a class="whatsapp-float" href="https://wa.me/5511995184480" target="_blank" rel="noopener">WhatsApp ↗</a>
+
+<script>
+const phone = "5511995184480";
+const foods = [
+["Jardineira","salgada",77.00,"Mussarela, milho e atum."],
+["Lombo","salgada",83.00,"Lombo canadense fatiado, mussarela e cebola."],
+["Marguerita","salgada",62.90,"Mussarela, parmesão e manjericão desidratado."],
+["Milho I","salgada",62.90,"Milho e mussarela."],
+["Milho II","salgada",62.90,"Milho e catupiry."],
+["Mussarela","salgada",62.90,"Mussarela e tomate."],
+["Namorado","salgada",77.00,"Palmito, mussarela e catupiry."],
+["Napolitana","salgada",76.00,"Molho de tomate, mussarela, parmesão e tomate."],
+["Nordestina I","salgada",91.00,"Carne seca, cebola e mussarela."],
+["Nordestina II","salgada",91.00,"Carne seca, cebola e catupiry."],
+["Palmito I","salgada",75.00,"Palmito e mussarela."],
+["Palmito II","salgada",78.00,"Palmito e catupiry."],
+["Peito de Peru I","salgada",79.00,"Peito de peru, mussarela e cebola."],
+["Peito de Peru II","salgada",81.00,"Peito de peru, mussarela e catupiry."],
+["Pepperoni","salgada",82.00,"Mussarela, pepperoni e tomate."],
+["Peruana","salgada",77.00,"Atum, mussarela e cebola."],
+["Pizzaiolo","salgada",83.00,"Lombo, palmito, milho, mussarela e bacon."],
+["Portuguesa","salgada",78.00,"Bacon, ovos, presunto, palmito, mussarela, ervilha e cebola."],
+["Portuguesa Especial","salgada",83.00,"Bacon, ovos, presunto, palmito, mussarela, ervilha, milho e catupiry."],
+["Pq. Veneza","salgada",82.00,"Peito de peru, mussarela, palmito e bacon."],
+["Provolone","salgada",74.00,"Provolone e tomate."],
+["Quatro Queijos","salgada",78.00,"Mussarela, parmesão, catupiry e provolone."],
+["Salame","salgada",78.00,"Salame, mussarela e tomate."],
+["Seis Queijos","salgada",82.00,"Mussarela, parmesão, provolone, gorgonzola, cheddar e catupiry."],
+["Siciliana","salgada",83.00,"Mussarela, champignon, bacon e parmesão."],
+["Soberana I","salgada",75.00,"Mussarela, molho de tomate e hambúrguer."],
+["Soberana II","salgada",77.00,"Mussarela, molho de tomate, hambúrguer e batata palha."],
+["Strogonoff de Frango","salgada",82.00,"Strogonoff de frango, mussarela e batata palha."],
+["Strogonoff de Carne","salgada",85.00,"Strogonoff de carne, mussarela e batata palha."],
+["Toscana","salgada",74.00,"Mussarela e calabresa."],
+["Três Queijos","salgada",75.00,"Mussarela, catupiry e parmesão."],
+["Vegetariana","salgada",78.00,"Escarola, alho, palmito, milho, ervilha e cebola."],
+["Banana com Chocolate","doce",62.90,"Banana e chocolate."],
+["Banana Tradicional","doce",62.00,"Banana, canela, açúcar e leite condensado."],
+["Banana Nevada","doce",62.90,"Banana, chocolate branco e canela."],
+["Brigadeiro","doce",71.00,"Chocolate preto com chocolate granulado."],
+["Chocolate e Morango","doce",75.00,"Chocolate preto e morango."],
+["Prestígio","doce",70.00,"Chocolate e coco ralado."],
+["M&Ms","doce",72.00,"Chocolate e M&Ms."],
+["Amor Doce I","doce",87.00,"Nutella com chocolate branco e morango."],
+["Amor Doce II","doce",81.00,"Chocolate branco com chocolate ao leite e morango."],
+["Romeu e Julieta","doce",75.00,"Mussarela e goiabada."]
+];
+const pizzaImg="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=80";
+const sweetImg="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=80";
+let cart=[];
+const money=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function renderMenu(filter="all"){
+ const grid=document.getElementById("menuGrid");
+ grid.innerHTML="";
+ foods.forEach((f,i)=>{
+  if(filter!=="all"&&f[1]!==filter)return;
+  const card=document.createElement("article");card.className="food-card";
+  const img=f[1]==="doce"?sweetImg:pizzaImg;
+  card.innerHTML=`<div class="food-img"><img src="${img}" alt="Pizza ${f[0]}" loading="lazy"><span class="food-tag">${f[1]==="doce"?"PIZZA DOCE":"PIZZA SALGADA"}</span></div><div class="food-info"><h3>${f[0]}</h3><p>${f[3]}</p><div class="food-bottom"><span class="price">${money(f[2])}</span><button class="add-btn" onclick="addToCart(${i})">+ Adicionar</button></div></div>`;
+  grid.appendChild(card);
+ });
+}
+document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");renderMenu(btn.dataset.filter);
+}));
+function addToCart(i){const found=cart.find(x=>x.id===i);if(found)found.qty++;else cart.push({id:i,qty:1});updateCart();showToast("Adicionado ao carrinho!");}
+function changeQty(i,delta){const item=cart.find(x=>x.id===i);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==i);updateCart();}
+function updateCart(){
+ const count=cart.reduce((s,x)=>s+x.qty,0),total=cart.reduce((s,x)=>s+foods[x.id][2]*x.qty,0);
+ document.getElementById("cartCount").textContent=count;
+ document.getElementById("cartTotal").textContent=money(total);
+ const el=document.getElementById("cartItems");
+ if(!cart.length){el.innerHTML='<div class="empty">Seu carrinho ainda está vazio.<br>Que tal escolher uma pizza?</div>';return;}
+ el.innerHTML=cart.map(x=>{const f=foods[x.id];return `<div class="cart-item"><div><h4>${f[0]}</h4><small>${money(f[2])} cada</small><div class="qty"><button onclick="changeQty(${x.id},-1)">−</button><b>${x.qty}</b><button onclick="changeQty(${x.id},1)">+</button><button class="remove" onclick="changeQty(${x.id},-${x.qty})">Remover</button></div></div><strong>${money(f[2]*x.qty)}</strong></div>`}).join("");
+}
+function openCart(){document.getElementById("cartDrawer").classList.add("open");document.getElementById("overlay").classList.add("show");}
+function closeCart(){document.getElementById("cartDrawer").classList.remove("open");document.getElementById("overlay").classList.remove("show");}
+function checkout(){
+ if(!cart.length){showToast("Adicione pelo menos um item ao carrinho.");return;}
+ const total=cart.reduce((s,x)=>s+foods[x.id][2]*x.qty,0);
+ const lines=cart.map(x=>`• ${x.qty}x ${foods[x.id][0]} — ${money(foods[x.id][2]*x.qty)}`).join("\n");
+ const msg=`Olá! Gostaria de fazer este pedido na Fornaria do Lago:\n\n${lines}\n\n*Total: ${money(total)}*\n\nPor favor, confirmem a disponibilidade.`;
+ window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+let toastTimer;function showToast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1900);}
+renderMenu();
+</script>
+</body>
+</html>
